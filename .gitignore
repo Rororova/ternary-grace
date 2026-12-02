@@ -1,0 +1,16 @@
+models/
+__pycache__/
+*.pt
+build/
+engine/tg
+compare/llama.cpp/
+compare/*.log
+bench/s*/*.nsys-rep
+bench/s*/*.sqlite
+engine/tg_v2
+engine/kbench
+compare/BitNet/
+compare/*.gguf
+compare/venv-ms/
+private/
+bench/local.env

@@ -1,0 +1,35 @@
+utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu
+4 %, 851 MHz, [N/A], 10.02 W, 64
+== ternary-grace v4 gen 128 (run 1)
+ids: 12366 13 12366 374 264 3363 430 374 3967 369 1202 9257 3925 11 7829 11 323 18112 13 1102 374 1101 264 3682 4219 369 1989 11 11401 11 323 36105 13 578 3363 374 7559 304 279 10411 85181 961 315 9822 323 374 3967 369 1202 27373 61024 1778 439 279 469 3168 301 22703 11 44564 9607 373 57829 11 323 279 9928 49606 16730 13 12366 374 1101 11495 369 1202 24364 16975 11 35509 14708 11 323 6366 27943 13 1102 374 264 5526 9284 369 32753 505 682 927 279 1917 323 374 6646 832 315 279 1455 6366 9919 304 279 1917 13 578 3363 374 1101 3967 369 1202 1579 13368 12185 11 18397 11 323 16924 2671 13
+prefill 6 tok: 5.88 ms (1020 tok/s) | decode 127 tok: 5.16 ms/tok, 194.0 tok/s
+== ternary-grace v4 gen 128 (run 2)
+ids: 12366 13 12366 374 264 3363 430 374 3967 369 1202 9257 3925 11 7829 11 323 18112 13 1102 374 1101 264 3682 4219 369 1989 11 11401 11 323 36105 13 578 3363 374 7559 304 279 10411 85181 961 315 9822 323 374 3967 369 1202 27373 61024 1778 439 279 469 3168 301 22703 11 44564 9607 373 57829 11 323 279 9928 49606 16730 13 12366 374 1101 11495 369 1202 24364 16975 11 35509 14708 11 323 6366 27943 13 1102 374 264 5526 9284 369 32753 505 682 927 279 1917 323 374 6646 832 315 279 1455 6366 9919 304 279 1917 13 578 3363 374 1101 3967 369 1202 1579 13368 12185 11 18397 11 323 16924 2671 13
+prefill 6 tok: 6.08 ms (987 tok/s) | decode 127 tok: 5.29 ms/tok, 188.9 tok/s
+== ternary-grace v4 gen 512
+prefill 6 tok: 6.54 ms (918 tok/s) | decode 511 tok: 5.72 ms/tok, 174.9 tok/s
+== Microsoft BitNet GPU pipeline gen 128 (run 1)
+text: ' Paris. Paris is the capital of France. It is also known as the City of Light. Paris is located in the north of France. It is close to the English Channel. Paris is a beautiful city. It has many famou'
+[prefill] generated tokens: 0 - total time: 0.029s - 0.0 tokens per second
+[decode] generated tokens: 127 - total time: 1.412s - 89.9 tokens per second
+graph replay only: 11.157 ms/token, 89.6 tok/s
+== Microsoft BitNet GPU pipeline gen 128 (run 2)
+text: ' Paris. Paris is the capital of France. It is also known as the City of Light. Paris is located in the north of France. It is close to the English Channel. Paris is a beautiful city. It has many famou'
+[prefill] generated tokens: 0 - total time: 0.030s - 0.0 tokens per second
+[decode] generated tokens: 127 - total time: 1.410s - 90.1 tokens per second
+graph replay only: 11.089 ms/token, 90.2 tok/s
+== Microsoft BitNet GPU pipeline gen 512
+[decode] generated tokens: 511 - total time: 6.056s - 84.4 tokens per second
+graph replay only: 11.748 ms/token, 85.1 tok/s
+== bitnet.cpp CPU text check
+
+> [0m
+== bitnet.cpp CPU llama-bench t=4
+| bitnet-b1.58 2B Q1_0           |   1.10 GiB |     2.41 B | CPU        |       4 |            tg64 |          3.92 ± 0.00 |
+== bitnet.cpp CPU llama-bench t=8
+| bitnet-b1.58 2B Q1_0           |   1.10 GiB |     2.41 B | CPU        |       8 |            tg64 |          7.61 ± 0.01 |
+== bitnet.cpp CPU llama-bench t=10
+| bitnet-b1.58 2B Q1_0           |   1.10 GiB |     2.41 B | CPU        |      10 |            tg64 |          9.33 ± 0.03 |
+== bitnet.cpp CPU llama-bench t=20
+| bitnet-b1.58 2B Q1_0           |   1.10 GiB |     2.41 B | CPU        |      20 |            tg64 |          9.24 ± 0.05 |
+== done 09:48:09

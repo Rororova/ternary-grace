@@ -1,0 +1,17 @@
+utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu
+4 %, 630 MHz, [N/A], 9.03 W, 58
+== ternary-grace v4 gen 128 (run 1)
+prefill 6 tok: 5.94 ms (1011 tok/s) | decode 127 tok: 5.05 ms/tok, 198.1 tok/s
+== ternary-grace v4 gen 128 (run 2)
+prefill 6 tok: 6.15 ms (976 tok/s) | decode 127 tok: 5.18 ms/tok, 192.9 tok/s
+== ternary-grace v4 gen 128 (run 3)
+prefill 6 tok: 6.49 ms (925 tok/s) | decode 127 tok: 5.25 ms/tok, 190.4 tok/s
+== Microsoft GPU pipeline, fused shim, gen 128 (run 1)
+[decode] generated tokens: 127 - total time: 1.082s - 117.3 tokens per second
+graph replay only: 8.554 ms/token, 116.9 tok/s
+== Microsoft GPU pipeline, fused shim, gen 128 (run 2)
+[decode] generated tokens: 127 - total time: 1.091s - 116.4 tokens per second
+graph replay only: 8.576 ms/token, 116.6 tok/s
+temperature.gpu, clocks.current.sm [MHz], power.draw [W]
+56, 2405 MHz, 14.57 W
+== done 09:53:53

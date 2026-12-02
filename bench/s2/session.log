@@ -1,0 +1,31 @@
+utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu
+0 %, 208 MHz, [N/A], 5.79 W, 59
+== kernel bench (run 1)
+| shape | weight bytes | ternary-grace v4 GEMV | Microsoft W2A8 GEMV | ours GB/s | MS GB/s |
+|---|---|---|---|---|---|
+| qkv 3840x2560 | 2.46 MB | 12.85 us | 13.33 us | 191 | 184 |
+| o 2560x2560 | 1.64 MB | 10.35 us | 12.22 us | 158 | 134 |
+| gate+up 13824x2560 | 8.85 MB | 38.55 us | 39.08 us | 229 | 226 |
+| down 2560x6912 | 4.42 MB | 22.30 us | 21.87 us | 198 | 202 |
+== kernel bench (run 2)
+| shape | weight bytes | ternary-grace v4 GEMV | Microsoft W2A8 GEMV | ours GB/s | MS GB/s |
+|---|---|---|---|---|---|
+| qkv 3840x2560 | 2.46 MB | 12.90 us | 13.13 us | 191 | 187 |
+| o 2560x2560 | 1.64 MB | 10.56 us | 10.02 us | 155 | 164 |
+| gate+up 13824x2560 | 8.85 MB | 36.56 us | 39.56 us | 242 | 224 |
+| down 2560x6912 | 4.42 MB | 22.99 us | 22.13 us | 192 | 200 |
+== v2 int8 (control)
+prefill 6 tok: 5.56 ms (1079 tok/s) | decode 127 tok: 4.61 ms/tok, 216.9 tok/s
+== v4 PDL on
+prefill 6 tok: 5.54 ms (1084 tok/s) | decode 127 tok: 4.55 ms/tok, 219.7 tok/s
+== v4 PDL off
+prefill 6 tok: 6.04 ms (994 tok/s) | decode 127 tok: 4.71 ms/tok, 212.2 tok/s
+== v2 int8 (control)
+prefill 6 tok: 5.51 ms (1090 tok/s) | decode 127 tok: 4.59 ms/tok, 217.7 tok/s
+== v4 PDL on
+prefill 6 tok: 5.59 ms (1074 tok/s) | decode 127 tok: 4.54 ms/tok, 220.2 tok/s
+== v4 PDL off
+prefill 6 tok: 6.07 ms (988 tok/s) | decode 127 tok: 4.71 ms/tok, 212.4 tok/s
+== v4 PDL on, 512 tokens
+prefill 6 tok: 6.07 ms (988 tok/s) | decode 511 tok: 4.98 ms/tok, 200.8 tok/s
+== done 08:40:05

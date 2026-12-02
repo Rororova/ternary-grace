@@ -1,0 +1,29 @@
+utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu
+0 %, 208 MHz, [N/A], 5.84 W, 52
+== kernel bench (run 1)
+| shape | weight bytes | ternary-grace v3 (incl. norm+quant) | Microsoft W2A8 (input pre-quantized) | ours GB/s | MS GB/s |
+|---|---|---|---|---|---|
+| qkv 3840x2560 | 2.46 MB | 21.71 us | 13.13 us | 113 | 187 |
+| o 2560x2560 | 1.64 MB | 16.08 us | 11.13 us | 102 | 147 |
+| gate+up 13824x2560 | 8.85 MB | 58.73 us | 39.58 us | 151 | 224 |
+| down 2560x6912 | 4.42 MB | 32.20 us | 21.81 us | 137 | 203 |
+== kernel bench (run 2)
+| shape | weight bytes | ternary-grace v3 (incl. norm+quant) | Microsoft W2A8 (input pre-quantized) | ours GB/s | MS GB/s |
+|---|---|---|---|---|---|
+| qkv 3840x2560 | 2.46 MB | 21.69 us | 13.23 us | 113 | 186 |
+| o 2560x2560 | 1.64 MB | 16.16 us | 9.90 us | 101 | 166 |
+| gate+up 13824x2560 | 8.85 MB | 55.74 us | 40.00 us | 159 | 221 |
+| down 2560x6912 | 4.42 MB | 31.34 us | 21.64 us | 141 | 204 |
+== v2 head bf16
+prefill 6 tok: 6.76 ms (887 tok/s) | decode 127 tok: 5.87 ms/tok, 170.2 tok/s
+== v2 head int8
+prefill 6 tok: 5.51 ms (1088 tok/s) | decode 127 tok: 4.61 ms/tok, 217.1 tok/s
+== v3 grid 0
+prefill 6 tok: 11.75 ms (510 tok/s) | decode 127 tok: 5.17 ms/tok, 193.4 tok/s
+== v3 grid 144
+prefill 6 tok: 8.98 ms (668 tok/s) | decode 127 tok: 4.87 ms/tok, 205.2 tok/s
+== v3 grid 288
+prefill 6 tok: 10.06 ms (597 tok/s) | decode 127 tok: 5.02 ms/tok, 199.2 tok/s
+== v3 grid 0 again
+prefill 6 tok: 11.89 ms (505 tok/s) | decode 127 tok: 5.07 ms/tok, 197.3 tok/s
+== done 08:35:09
