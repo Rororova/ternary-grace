@@ -18,7 +18,7 @@ int main() {
     char* W; CK(cudaMalloc(&W, wb * R)); CK(cudaMemset(W, 0x55, wb * R));   // code 1 = weight 0 everywhere: same bytes moved
     float *rs, *xin, *nw, *y; int8_t* xq; float* xs; __nv_bfloat16 *yo, *s, *ws;
     CK(cudaMalloc(&rs, N * 4)); CK(cudaMalloc(&xin, K * 4)); CK(cudaMalloc(&nw, K * 4)); CK(cudaMalloc(&y, N * 4));
-    CK(cudaMalloc(&xq, K)); CK(cudaMalloc(&xs, 4)); CK(cudaMalloc(&yo, N * 2)); CK(cudaMalloc(&s, 2)); CK(cudaMalloc(&ws, 16));
+    CK(cudaMalloc(&xq, KS(K))); CK(cudaMemset(xq, 0, KS(K))); CK(cudaMalloc(&xs, 4)); CK(cudaMalloc(&yo, N * 2)); CK(cudaMalloc(&s, 2)); CK(cudaMalloc(&ws, 16));
     std::vector<float> ones(K, 1.0f); CK(cudaMemcpy(xin, ones.data(), K * 4, cudaMemcpyHostToDevice)); CK(cudaMemcpy(nw, ones.data(), K * 4, cudaMemcpyHostToDevice));
     CK(cudaMemset(rs, 0, N * 4)); CK(cudaMemset(xq, 1, K)); CK(cudaMemset(xs, 0, 4));
     auto time = [&](auto fn) {
@@ -30,8 +30,8 @@ int main() {
     };
     Epi e{}; e.y = y;
     float tv3;  // ternary-grace GEMV, input pre-quantized like Microsoft's
-    if (K == D) tv3 = time([&](int r) { bitlinear<D, 1, EP_STORE><<<N / 16, 256, K, st>>>(1, (const uint32_t*)(W + wb * r), rs, N, xq, xs, e); });
-    else        tv3 = time([&](int r) { bitlinear<F, 1, EP_STORE><<<N / 16, 256, K, st>>>(1, (const uint32_t*)(W + wb * r), rs, N, xq, xs, e); });
+    if (K == D) tv3 = time([&](int r) { bitlinear<D, 1, EP_STORE><<<N / 16, 256, KS(K), st>>>(1, (const uint32_t*)(W + wb * r), rs, N, xq, xs, e); });
+    else        tv3 = time([&](int r) { bitlinear<F, 1, EP_STORE><<<N / 16, 256, KS(K), st>>>(1, (const uint32_t*)(W + wb * r), rs, N, xq, xs, e); });
     const float tms = time([&](int r) { bitlinear_int8xint2(xq, (int8_t*)(W + wb * r), yo, s, ws, 1, N, K, st); });
     printf("| %s | %.2f MB | %.2f us | %.2f us | %.0f | %.0f |\n", names[si], wb / 1e6, tv3, tms, wb / tv3 / 1e3, wb / tms / 1e3);
     CK(cudaGetLastError());
